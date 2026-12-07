@@ -233,6 +233,16 @@ import Chord from '../src/Chord';
         expect(chord.pitches[3]).to.equal(25);
     }
 
+    @test 'newChord returns new chord object for roman numerals 2'() {
+        const finder = new ChordFinder().withDefaultChordLookups();
+        const chord = finder.newChord('V', ScaleTemplate.naturalMinor.create('G'));
+        expect(chord.root).to.equal(14);
+        expect(chord.pitches.length).to.equal(3);
+        expect(chord.pitches[0]).to.equal(14);
+        expect(chord.pitches[1]).to.equal(18);
+        expect(chord.pitches[2]).to.equal(21);
+    }
+
     @test 'newChord can handle chord name having bass as roman numerals too'() {
         const finder = new ChordFinder().withDefaultChordLookups();
         const chord = finder.newChord('V/ii', ScaleTemplate.major.create('C'));

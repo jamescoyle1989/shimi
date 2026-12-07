@@ -353,7 +353,7 @@ export default class ChordFinder {
         catch (ex) {
             if (!!scale) {
                 const parsedRoot = parseRomanNumeralsFromStringStart(chordName, scale);
-                chordRoot = parsedRoot.pitch;
+                chordRoot = safeMod(parsedRoot.pitch, 12);
                 remainingChordName = chordName.substring(parsedRoot.parseEndIndex);
                 isMajor = parsedRoot.isMajor;
                 if (!isMajor && !remainingChordName.startsWith('m'))
